@@ -58,6 +58,33 @@ button:focus-visible { outline: 3px solid #18223b; outline-offset: 3px; }
   margin-top: 2rem;
 }
 
+.stage-button {
+  min-height: 90px;
+  padding: 1rem;
+  border: 1px solid #dce1ed;
+  border-radius: 0.5rem;
+  background: #eef1fa;
+  color: #18223b;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.stage-button:hover {
+  background: #dce4fa;
+  border-color: #3156d3;
+}
+
+.vocab-list {
+  list-style: none;
+  padding: 0;
+}
+
+.vocab-list li {
+  padding: 0.75rem;
+  border-bottom: 1px solid #dce1ed;
+  overflow-wrap: anywhere;
+}
+
 .subject-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

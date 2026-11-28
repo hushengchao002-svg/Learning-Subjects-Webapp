@@ -9,6 +9,20 @@
 </head>
 <body>
     <div id="latin-vocab-display" class="container"></div>
+    <!-- JavaScript copies this form into the display for each question. -->
+    <template id="quiz-template">
+        <h1 id="quiz-heading"></h1>
+        <button id="leave-quiz" class="back-button" type="button">← Return to vocabulary</button>
+        <p id="quiz-progress"></p>
+        <form id="quiz-form" class="quiz-form">
+            <label id="quiz-question" for="quiz-answer"></label>
+            <input id="quiz-answer" name="answer" type="text" required
+                   autocomplete="off" spellcheck="false" aria-describedby="quiz-feedback">
+            <button id="check-answer" type="submit">Check answer</button>
+        </form>
+        <p id="quiz-feedback" role="status"></p>
+        <button id="next-question" type="button" hidden>Next question</button>
+    </template>
     
 </body>
 </html>

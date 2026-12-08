@@ -1,91 +1,217 @@
 {
   "1": {
-    "stage": 1,
     "title": "Stage 1 Vocabulary",
-    "words": []
+    "words": [
+      {
+        "Type": "Noun",
+        "latin": ["ātrium", "ātriī"],
+        "gender": "N",
+        "definition": "atrium, reception hall",
+        "answers": ["atrium", "reception hall", "hall", "the atrium", "the reception hall", "the hall"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["canis", "canis"],
+        "gender": "M/F",
+        "definition": "dog",
+        "answers": ["dog", "a dog", "the dog"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["coquus", "coquī"],
+        "gender": "M",
+        "definition": "cook",
+        "answers": ["cook", "a cook", "the cook"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["cubiculum", "cubiculī"],
+        "gender": "N",
+        "definition": "bedroom",
+        "answers": ["bedroom", "a bedroom", "the bedroom"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["culīna", "culīnae"],
+        "gender": "F",
+        "definition": "kitchen",
+        "answers": ["kitchen", "a kitchen", "the kitchen"]
+      },
+      {
+        "Type": "Verb",
+        "latin": ["sum", "esse", "fuī", "futūrus"],
+        "definition": "to be",
+        "answers": ["to be", "be"]
+      },
+      {
+        "Type": "Verb",
+        "latin": ["est"],
+        "parts": ["sum", "esse", "fuī", "futūrus"],
+        "definition": "he/she/it is",
+        "answers": ["is", "he is", "she is", "it is", "he/she/it is"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["fīlius", "fīliī"],
+        "gender": "M",
+        "definition": "son",
+        "answers": ["son", "a son", "the son"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["fīlia", "fīliae"],
+        "gender": "F",
+        "definition": "daughter",
+        "answers": ["daughter", "a daughter", "the daughter"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["hortus", "hortī"],
+        "gender": "M",
+        "definition": "garden",
+        "answers": ["garden", "a garden", "the garden"]
+      },
+      {
+        "Type": "Preposition",
+        "latin": ["in"],
+        "definition": "in/on; into",
+        "answers": ["in", "on", "into", "in/on"]
+      },
+      {
+        "Type": "Verb",
+        "latin": ["labōrō", "labōrāre", "labōrāvī", "labōrātus"],
+        "definition": "to work",
+        "answers": ["to work", "work"]
+      },
+      {
+        "Type": "Verb",
+        "latin": ["labōrat"],
+        "parts": ["labōrō", "labōrāre", "labōrāvī", "labōrātus"],
+        "definition": "he/she/it works, is working",
+        "answers": ["works", "is working", "he works", "she works", "it works", "he is working", "she is working", "it is working", "he/she/it works", "he/she/it is working"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["māter", "mātris"],
+        "gender": "F",
+        "definition": "mother",
+        "answers": ["mother", "a mother", "the mother"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["pater", "patris"],
+        "gender": "M",
+        "definition": "father",
+        "answers": ["father", "a father", "the father"]
+      },
+      {
+        "Type": "Verb",
+        "latin": ["sedeō", "sedēre", "sēdī", "sessus"],
+        "definition": "to sit",
+        "answers": ["to sit", "sit"]
+      },
+      {
+        "Type": "Verb",
+        "latin": ["sedet"],
+        "parts": ["sedeō", "sedēre", "sēdī", "sessus"],
+        "definition": "he/she/it sits, is sitting",
+        "answers": ["sits", "is sitting", "he sits", "she sits", "it sits", "he is sitting", "she is sitting", "it is sitting", "he/she/it sits", "he/she/it is sitting"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["servus", "servī"],
+        "gender": "M",
+        "definition": "slave, servant",
+        "answers": ["slave", "a slave", "the slave", "servant", "a servant", "the servant"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["tablīnum", "tablīnī"],
+        "gender": "N",
+        "definition": "study",
+        "answers": ["study", "a study", "the study"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["triclīnium", "triclīniī"],
+        "gender": "N",
+        "definition": "dining room",
+        "answers": ["dining room", "a dining room", "the dining room"]
+      },
+      {
+        "Type": "Noun",
+        "latin": ["via", "viae"],
+        "gender": "F",
+        "definition": "street, road",
+        "answers": ["street", "a street", "the street", "road", "a road", "the road"]
+      }
+    ]
   },
   "2": {
-    "stage": 2,
     "title": "Stage 2 Vocabulary",
     "words": []
   },
   "3": {
-    "stage": 3,
     "title": "Stage 3 Vocabulary",
     "words": []
   },
   "4": {
-    "stage": 4,
     "title": "Stage 4 Vocabulary",
     "words": []
   },
   "5": {
-    "stage": 5,
     "title": "Stage 5 Vocabulary",
     "words": []
   },
   "6": {
-    "stage": 6,
     "title": "Stage 6 Vocabulary",
     "words": []
   },
   "7": {
-    "stage": 7,
     "title": "Stage 7 Vocabulary",
     "words": []
   },
   "8": {
-    "stage": 8,
     "title": "Stage 8 Vocabulary",
     "words": []
   },
   "9": {
-    "stage": 9,
     "title": "Stage 9 Vocabulary",
     "words": []
   },
   "10": {
-    "stage": 10,
     "title": "Stage 10 Vocabulary",
     "words": []
   },
   "11": {
-    "stage": 11,
     "title": "Stage 11 Vocabulary",
     "words": []
   },
   "12": {
-    "stage": 12,
     "title": "Stage 12 Vocabulary",
     "words": []
   },
   "13": {
-    "stage": 13,
     "title": "Stage 13 Vocabulary",
     "words": []
   },
   "14": {
-    "stage": 14,
     "title": "Stage 14 Vocabulary",
     "words": []
   },
   "15": {
-    "stage": 15,
     "title": "Stage 15 Vocabulary",
     "words": []
   },
   "16": {
-    "stage": 16,
     "title": "Stage 16 Vocabulary",
     "words": []
   },
   "17": {
-    "stage": 17,
     "title": "Stage 17 Vocabulary",
     "words": []
   },
   "18": {
-    "stage": 18,
     "title": "Stage 18 Vocabulary",
     "words": []
   }

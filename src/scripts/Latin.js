@@ -1,21 +1,21 @@
 const content= document.getElementById('latin-vocab-display');
 const translation_content=document.getElementById('Latin-translation-display');
-
-// Quiz state: these values remember progress between button clicks.
-let quizWords = [];
-let currentIndex = 0;
-let score = 0;
-let quizStage = null;
-let answered = false;
-let missedWords = [];
+const button_text=document.getElementById("button-counter");
+const counting_button=document.getElementById("counting-button");
 
 
 function show_stage(){
   content.replaceChildren();
 
+  // A link, not a button: it goes to another page. Relative to vocab.html.
+  const back_link=document.createElement("a");
+  back_link.className="back-button";
+  back_link.href="../latin.html";
+  back_link.textContent="← Back to Latin";
+
   const heading = document.createElement("h1");
   heading.textContent="Choose a stage";
-  content.append(heading);
+  content.append(back_link, heading);
 
   const grid = document.createElement("div");
   grid.className = "subject-grid";
@@ -73,6 +73,8 @@ async function show_Vocabulary(stage){
   message.textContent="Loading...";
   results.append(message);
 
+  
+
   content.append(heading, backButton, results);
 
   try{
@@ -97,135 +99,107 @@ async function show_Vocabulary(stage){
     message.textContent= `${words.length} words`;
     results.append(list);
 
-    const startButton = document.createElement("button");
-    startButton.type = "button";
-    startButton.textContent = "Start quiz";
-    startButton.addEventListener("click", () => startQuiz(words, stage));
-    results.append(startButton);
+    const quiz_button=document.createElement("button");
+    quiz_button.textContent="Quiz";
+    content.append(quiz_button);
+
+    quiz_button.addEventListener("click",(event)=>{
+      start_quiz(words,content);
+    });
   }catch(error){
     message.textContent="Unable to load vocabulary. Check the JSON file and run the website through a local server.";
     console.error(error);
   }
 }
 
-// Start a fresh attempt using the same words already loaded for the list.
-function startQuiz(words, stage) {
-  if (words.length === 0) return;
-  quizWords = words;
-  quizStage = stage;
-  currentIndex = 0;
-  score = 0;
-  answered = false;
-  missedWords = [];
-  showQuestion();
-}
 
-// Ignore capitalization and extra spaces when comparing answers.
-function normalizeAnswer(value) {
-  return value.trim().toLowerCase().replace(/\s+/g, " ");
-}
 
-function showQuestion() {
-  answered = false;
-  const template = document.getElementById("quiz-template");
-  content.replaceChildren(template.content.cloneNode(true));
 
-  const word = quizWords[currentIndex];
-  const form = document.getElementById("quiz-form");
-  const input = document.getElementById("quiz-answer");
-  const feedback = document.getElementById("quiz-feedback");
-  const checkButton = document.getElementById("check-answer");
-  const nextButton = document.getElementById("next-question");
-
-  document.getElementById("quiz-heading").textContent = `Stage ${quizStage} quiz`;
-  document.getElementById("quiz-progress").textContent =
-    `Question ${currentIndex + 1} of ${quizWords.length} · Score: ${score}`;
-  document.getElementById("quiz-question").textContent =
-    `What does “${word.latin}” mean?`;
-  document.getElementById("leave-quiz").addEventListener("click", () => {
-    show_Vocabulary(quizStage);
-  });
-
-  // A form handles both pressing Enter and clicking Check answer.
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (answered) return; // Each question can earn only one point.
-
-    const answer = normalizeAnswer(input.value);
-    if (!answer) {
-      feedback.textContent = "Type an answer first.";
-      input.focus();
-      return;
-    }
-
-    // Optional answers array supports synonyms; otherwise use definition.
-    const acceptedAnswers = word.answers?.length ? word.answers : [word.definition];
-    const correct = acceptedAnswers.some(value => normalizeAnswer(value) === answer);
-    if (correct) {
-      score++;
-      feedback.textContent = "Correct!";
-    } else {
-      missedWords.push(word);
-      feedback.textContent = `Incorrect. The answer is: ${word.definition}`;
-    }
-
-    answered = true;
-    input.disabled = true;
-    checkButton.disabled = true;
-    nextButton.hidden = false;
-    nextButton.textContent = currentIndex === quizWords.length - 1
-      ? "See results" : "Next question";
-    nextButton.focus();
-  });
-
-  nextButton.addEventListener("click", () => {
-    if (!answered) return;
-    currentIndex++;
-    if (currentIndex < quizWords.length) {
-      showQuestion();
-    } else {
-      showResults();
-    }
-  });
-  input.focus();
-}
-
-function showResults() {
+function start_quiz(words, content){
   content.replaceChildren();
-  const heading = document.createElement("h1");
-  heading.textContent = "Quiz complete";
-  heading.tabIndex = -1;
-  const summary = document.createElement("p");
-  summary.textContent = `You scored ${score} out of ${quizWords.length}.`;
-  content.append(heading, summary);
+  const quiz=document.createElement("form");
+  const label=document.createElement("label");
+  label.className="quiz-title";
+  const input=document.createElement("input");
+  const question_content=document.createElement("p");
+  const score_counter=document.createElement("p");
+  score_counter.className="quiz-score";
 
-  if (missedWords.length > 0) {
-    const reviewHeading = document.createElement("h2");
-    reviewHeading.textContent = "Words to review";
-    const list = document.createElement("ul");
-    list.className = "vocab-list";
-    for (const word of missedWords) {
-      const item = document.createElement("li");
-      item.textContent = `${word.latin} — ${word.definition}`;
-      list.append(item);
+  const back_button=document.createElement("button");
+  back_button.type="button";
+  back_button.className="back-button";
+  back_button.textContent="All Stages";
+  back_button.addEventListener("click", show_stage);
+
+  content.append(quiz);
+
+
+  let counter=0;
+  let score=0;
+  let tries=0;
+  score_counter.textContent=score;
+
+  quiz.append(back_button, label, question_content,input,score_counter);
+
+  label.textContent="Vocabulary Quiz";
+  input.type="text";
+  input.spellcheck = false;
+  input.required=true;
+  input.autofocus=true;
+
+  display_question(counter, question_content, words);
+
+
+  quiz.addEventListener("submit",(event)=>{
+    event.preventDefault();
+    const answer=input.value;
+    if(check_answer(answer, counter,words) && tries<1){
+
+      score++;
+      counter++;
+      tries=0;
+      score_counter.textContent=score;
+
+      if(counter>=words.length){
+        label.textContent="Complete";
+        input.disabled=true;
+        return
+      }
+      
+      input.value = "";
+      display_question(counter, question_content, words);
+
+    }else if(check_answer(answer, counter,words) && tries>=1){
+      counter++;
+      if(counter>=words.length){
+        label.textContent="Complete";
+        input.disabled=true;
+        return
+      }
+      tries=0;
+      input.value = "";
+      display_question(counter, question_content, words);
+    }else{
+      input.value = "";
+      tries++;
     }
-    content.append(reviewHeading, list);
-  }
+    
+  });
+}
 
-  const actions = document.createElement("div");
-  actions.className = "quiz-actions";
-  const retry = document.createElement("button");
-  retry.type = "button";
-  retry.textContent = "Try again";
-  retry.addEventListener("click", () => startQuiz(quizWords, quizStage));
-  const back = document.createElement("button");
-  back.type = "button";
-  back.className = "back-button";
-  back.textContent = "Return to vocabulary";
-  back.addEventListener("click", () => show_Vocabulary(quizStage));
-  actions.append(retry, back);
-  content.append(actions);
-  heading.focus();
+function display_question(number, quiz_project_content,list){
+
+  quiz_project_content.textContent=`${list[number].latin.join(", ")}`;
+  
+}
+
+function check_answer(answer, number,words){
+  for(let i=0;i<words[number].answers.length;i++){
+    if(answer.trim().toLowerCase()==words[number].answers[i]){
+      return true;
+     }
+  }
+  return false;
 }
 
 if (content) {

@@ -85,44 +85,24 @@ button:focus-visible { outline: 3px solid #18223b; outline-offset: 3px; }
   overflow-wrap: anywhere;
 }
 
-.quiz-form {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.5rem;
+.quiz-title {
+  display: block;
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.quiz-form label {
-  font-size: 1.25rem;
+.quiz-score {
+  width: fit-content;
+  margin: 1rem 0;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #dce1ed;
+  border-radius: 999px;
+  background: #eef1fa;
+  color: #2343ad;
   font-weight: 600;
-}
-
-.quiz-form input {
-  width: 100%;
-  min-width: 0;
-  padding: 0.75rem;
-  border: 1px solid #8591ab;
-  border-radius: 0.5rem;
-  font: inherit;
-}
-
-.quiz-form input:focus-visible {
-  outline: 3px solid #3156d3;
-  outline-offset: 2px;
-}
-
-.quiz-form button {
-  justify-self: start;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.quiz-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .subject-grid {
